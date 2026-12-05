@@ -1,0 +1,133 @@
+{
+  "file": "v3-prescription.jpg",
+  "sha256": "9a0b39dcc6e0d5af1829b1aae4aed73d511c8faedcac5ce85b199862961eb5d7",
+  "mime": "image/jpeg",
+  "model": "claude-opus-5-5",
+  "extraction": {
+    "doc_type": "prescription",
+    "document_date": "2026-07-20",
+    "provider_name": "Dr. Priya's FAMILY Clinic",
+    "clinician_name": null,
+    "legibility": "partial",
+    "pages": [
+      {
+        "page": 1,
+        "transcript": "PRESCRIPTION TEMPLATE.\nDr. Priya's FAMILY Clinic\nReg No: DEMO-0000\nDATE: 20/07/2026\nNAME: RAJAN K. Age/sex: 64/M\nBP. 152/94\nList of Prescribed Medications\nRx\nMedicine Name | Dosage | Frequency\n1. Tab: Amlodipine | 1-0-0 | 30 days\n2. Tab. Aspirine | 0-[unclear]-0 | after lunch.\n3. Tab. Atorvastatin | 0-0-1. | after lunch\n4. Tab. Metformin | 0 0 - 1 | after lunch\n5. Tab. Metformin | 1-0-1 | after lunch\nReview after 1 month.\n[signature]"
+      }
+    ],
+    "facts": [
+      {
+        "category": "vital",
+        "name": "BP",
+        "normalized_name": "blood pressure",
+        "value": "152/94",
+        "unit": null,
+        "dose": null,
+        "frequency": null,
+        "status": "mentioned",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": "2026-07-20",
+        "page": 1,
+        "quote": "BP. 152/94",
+        "legible": true
+      },
+      {
+        "category": "medication",
+        "name": "Tab: Amlodipine",
+        "normalized_name": "amlodipine",
+        "value": null,
+        "unit": null,
+        "dose": null,
+        "frequency": "1-0-0, 30 days",
+        "status": "continued",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": null,
+        "page": 1,
+        "quote": "1. Tab: Amlodipine | 1-0-0 | 30 days",
+        "legible": true
+      },
+      {
+        "category": "medication",
+        "name": "Tab. Aspirine",
+        "normalized_name": "aspirin",
+        "value": null,
+        "unit": null,
+        "dose": null,
+        "frequency": null,
+        "status": "continued",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": null,
+        "page": 1,
+        "quote": "2. Tab. Aspirine | 0-[unclear]-0 | after lunch.",
+        "legible": false
+      },
+      {
+        "category": "medication",
+        "name": "Tab. Atorvastatin",
+        "normalized_name": "atorvastatin",
+        "value": null,
+        "unit": null,
+        "dose": null,
+        "frequency": "0-0-1. after lunch",
+        "status": "continued",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": null,
+        "page": 1,
+        "quote": "3. Tab. Atorvastatin | 0-0-1. | after lunch",
+        "legible": true
+      },
+      {
+        "category": "medication",
+        "name": "Tab. Metformin",
+        "normalized_name": "metformin",
+        "value": null,
+        "unit": null,
+        "dose": null,
+        "frequency": "0 0 - 1 after lunch",
+        "status": "continued",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": null,
+        "page": 1,
+        "quote": "4. Tab. Metformin | 0 0 - 1 | after lunch",
+        "legible": true
+      },
+      {
+        "category": "medication",
+        "name": "Tab. Metformin",
+        "normalized_name": "metformin",
+        "value": null,
+        "unit": null,
+        "dose": null,
+        "frequency": "1-0-1 after lunch",
+        "status": "continued",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": null,
+        "page": 1,
+        "quote": "5. Tab. Metformin | 1-0-1 | after lunch",
+        "legible": true
+      },
+      {
+        "category": "follow_up",
+        "name": "Review after 1 month",
+        "normalized_name": "review",
+        "value": "after 1 month",
+        "unit": null,
+        "dose": null,
+        "frequency": null,
+        "status": "mentioned",
+        "reference_range": null,
+        "lab_flag": null,
+        "date": null,
+        "page": 1,
+        "quote": "Review after 1 month.",
+        "legible": true
+      }
+    ]
+  }
+}
