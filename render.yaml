@@ -1,0 +1,29 @@
+# Render Blueprint for CareHandover.
+# Render → New → Blueprint → pick this repo. Render asks for the values marked `sync: false`
+# (secrets are entered in the dashboard, never committed).
+services:
+  - type: web
+    name: carehandover
+    runtime: node
+    region: singapore # closest Render region to Supabase Mumbai
+    # Free sleeps after ~15 min idle (about 1 min to wake). For the pitch, switch to
+    # `starter` in the dashboard (paid) or open /api/health a few minutes before presenting.
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AI_MODE
+        value: live
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APP_BASE_URL # https://<service-name>.onrender.com, or your custom domain
+        sync: false

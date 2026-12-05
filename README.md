@@ -20,7 +20,27 @@ All patient data in this project is synthetic.
 
 4. Open http://localhost:3000 and check http://localhost:3000/api/health returns `"ok": true`.
 
-## Deploy
+## Deploy (Render)
 
-Import the GitHub repo into Vercel, set the env vars from `.env.example`, set the function region to
-Mumbai (`bom1`). Every push to `main` deploys.
+1. Render → **New → Blueprint** → pick this repo. It reads [render.yaml](render.yaml)
+   (Singapore region, `npm ci && npm run build`, `npm start`, health check `/api/health`, Node 22).
+2. Enter the secrets it asks for: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ANTHROPIC_API_KEY`,
+   `APP_BASE_URL` (`https://<service-name>.onrender.com`).
+3. Every push to `main` redeploys (a few minutes each).
+
+The free plan sleeps after ~15 minutes idle and takes about a minute to wake: open `/api/health`
+a few minutes before a demo, or switch the service to a paid instance.
+
+## Demo reset
+
+```powershell
+npm run seed -- --reset
+```
+
+Restores: 5 records seeded, visit 4 missing, visit 6 waiting for the live upload, no shares.
+
+## Real vs simulated
+
+Real: capture, AI reading, quote checks, timeline, disagreement flags, handover, scoped expiring
+share, access log, doctor requests, print. Simulated: all patient data (synthetic), caregiver
+sign-in (one fixed demo account), ABHA/hospital integration (none).
