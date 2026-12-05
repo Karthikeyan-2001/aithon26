@@ -59,6 +59,13 @@ export interface Alert {
   sources: SourceRef[];
 }
 
+export interface CoverageDoc {
+  id: number;
+  docType: DocType | null;
+  date: string | null;
+  categories: FactCategory[];
+}
+
 export interface OverviewSentence {
   text: string;
   factIds: number[];
@@ -78,7 +85,14 @@ export interface BriefContent {
   events: ListItem[];
   followUps: ListItem[];
   careAdvice: ListItem[];
-  coverage: Array<{ date: string | null; provider: string | null; records: number; upcoming: boolean }>;
+  coverage: Array<{
+    date: string | null;
+    provider: string | null;
+    records: number;
+    upcoming: boolean;
+    /** Records of this visit with the categories of what was read from them (absent on briefs made before this field). */
+    documents?: CoverageDoc[];
+  }>;
   stats: { documents: number; facts: number; verified: number; unclear: number; providers: number };
   /** Every fact id the brief cites, with its category (used to scope shares and source lookups). */
   factCategories: Record<string, FactCategory>;
@@ -288,12 +302,21 @@ export async function buildBrief(
     .sort((a, b) => b.values.length - a.values.length || a.name.localeCompare(b.name));
 
   // ---- Coverage and gaps ----
-  const coverage = visitRows.map((v) => ({
-    date: v.date,
-    provider: v.provider?.name ?? null,
-    records: docs.filter((d) => d.visit_id === v.id).length,
-    upcoming: v.upcoming,
-  }));
+  const coverage = visitRows.map((v) => {
+    const visitDocs = docs.filter((d) => d.visit_id === v.id);
+    return {
+      date: v.date,
+      provider: v.provider?.name ?? null,
+      records: visitDocs.length,
+      upcoming: v.upcoming,
+      documents: visitDocs.map((d) => ({
+        id: d.id,
+        docType: d.doc_type,
+        date: d.doc_date,
+        categories: [...new Set(facts.filter((f) => f.document_id === d.id).map((f) => f.category))],
+      })),
+    };
+  });
   for (const c of coverage.filter((c) => !c.upcoming && c.records === 0)) {
     alerts.push({ kind: "gap", category: null, text: `No record available for the ${fmt(c.date)} visit (${c.provider ?? "unknown provider"}).`, sources: [] });
   }
@@ -361,6 +384,11 @@ export function scopeBrief(brief: BriefContent, scopes: ShareScope[]): BriefCont
     events: brief.events.filter((e) => allow.has(e.category)),
     followUps: allow.has("follow_up") ? brief.followUps : [],
     careAdvice: allow.has("care_advice") ? brief.careAdvice : [],
+    // A record is shown to the doctor only if something shared was read from it.
+    coverage: brief.coverage.map((c) => ({
+      ...c,
+      documents: c.documents?.filter((d) => d.categories.some((cat) => allow.has(cat))),
+    })),
     factCategories: Object.fromEntries(
       Object.entries(brief.factCategories).filter(([, c]) => allow.has(c)),
     ),

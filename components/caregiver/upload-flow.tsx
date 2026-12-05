@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CATEGORY_LABEL, CATEGORY_ORDER, DOC_TYPE_LABEL, formatDate } from "@/lib/labels";
+import { Card, CardContent } from "@/components/ui/card";
+import { FactList, RecordSummaryCard, useFactChecks } from "@/components/records/record-detail";
 import type { DocumentRow, Fact } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -191,102 +190,14 @@ function Result({
   duplicate?: boolean;
   onAnother: () => void;
 }) {
-  const [facts, setFacts] = useState(initialFacts);
-  const verified = facts.filter((f) => f.verified).length;
-  const unclear = facts.filter((f) => !f.legible).length;
-
-  async function check(fact: Fact, value: "ok" | "wrong") {
-    const next = fact.caregiver_check === value ? null : value;
-    setFacts((fs) => fs.map((f) => (f.id === fact.id ? { ...f, caregiver_check: next } : f)));
-    await fetch(`/api/facts/${fact.id}`, {
-      method: "PATCH",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ caregiver_check: next }),
-    });
-  }
-
-  const groups = CATEGORY_ORDER.map((c) => ({ category: c, items: facts.filter((f) => f.category === c) })).filter(
-    (g) => g.items.length,
-  );
-
+  const { facts, check } = useFactChecks(initialFacts);
   return (
     <>
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {document.doc_type ? DOC_TYPE_LABEL[document.doc_type] : "Record"} · {formatDate(document.doc_date)}
-          </CardTitle>
-          <p className="text-sm text-muted-foreground">{document.provider_text ?? "Provider not found on the page"}</p>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-1.5">
-          {duplicate && <Badge variant="secondary">Already uploaded</Badge>}
-          <Badge variant="secondary">{facts.length} items</Badge>
-          <Badge variant="secondary">✓ {verified} matched to the page</Badge>
-          {unclear > 0 && <Badge className="bg-amber-100 text-amber-900">{unclear} unclear</Badge>}
-          {document.cached && <Badge variant="outline">Saved reading (offline)</Badge>}
-        </CardContent>
-      </Card>
-
+      <RecordSummaryCard document={document} facts={facts} duplicate={duplicate} />
       <p className="text-sm text-muted-foreground">
         Check what we read. Tap ✓ if right, ✗ if wrong. Wrong items are not shown to the doctor.
       </p>
-
-      {groups.map((g) => (
-        <section key={g.category} className="space-y-2">
-          <h2 className="text-sm font-semibold">{CATEGORY_LABEL[g.category]}</h2>
-          <ul className="space-y-2">
-            {g.items.map((f) => (
-              <li
-                key={f.id}
-                className={cn(
-                  "rounded-lg border p-3 text-sm",
-                  !f.legible && "border-amber-300 bg-amber-50",
-                  f.caregiver_check === "wrong" && "opacity-50 line-through",
-                )}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-medium">
-                      {f.name}
-                      {f.dose ? ` ${f.dose}` : ""}
-                      {f.value && !f.name.toLowerCase().includes(f.value.toLowerCase())
-                        ? `: ${f.value}${f.unit ? ` ${f.unit}` : ""}`
-                        : ""}
-                      {f.lab_flag ? ` (${f.lab_flag})` : ""}
-                    </p>
-                    {f.frequency && <p className="text-muted-foreground">{f.frequency}</p>}
-                    {f.category === "medication" && f.status && f.status !== "continued" && (
-                      <p className="text-xs font-medium uppercase text-primary">{f.status}</p>
-                    )}
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {f.verified ? "✓" : "⚠ check original:"} “{f.quote}” · page {f.page}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 gap-1">
-                    <Button
-                      size="icon-sm"
-                      variant={f.caregiver_check === "ok" ? "default" : "outline"}
-                      aria-label="Correct"
-                      onClick={() => check(f, "ok")}
-                    >
-                      ✓
-                    </Button>
-                    <Button
-                      size="icon-sm"
-                      variant={f.caregiver_check === "wrong" ? "destructive" : "outline"}
-                      aria-label="Wrong"
-                      onClick={() => check(f, "wrong")}
-                    >
-                      ✗
-                    </Button>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-
+      <FactList facts={facts} onCheck={check} />
       <div className="flex gap-2 pb-6">
         <Link href="/app" className={cn(buttonVariants({ size: "lg" }), "flex-1")}>
           Done

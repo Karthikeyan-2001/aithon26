@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BriefView } from "@/components/brief/brief-view";
 import { PrintHeader } from "@/components/brief/print-header";
+import { RecordDialog } from "@/components/brief/record-dialog";
 import { SourceDialog } from "@/components/brief/source-dialog";
 import { Button } from "@/components/ui/button";
 import type { BriefContent } from "@/lib/brief";
@@ -17,6 +18,7 @@ type State =
 export function ClinicianView({ token }: { token: string }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [factId, setFactId] = useState<number | null>(null);
+  const [docId, setDocId] = useState<number | null>(null);
 
   useEffect(() => {
     fetch(`/api/s/${token}`, { cache: "no-store" })
@@ -54,9 +56,10 @@ export function ClinicianView({ token }: { token: string }) {
         </Button>
       </div>
       <PrintHeader url={typeof window === "undefined" ? "" : window.location.href} expiresAt={state.expiresAt} />
-      <BriefView brief={state.brief} onSource={setFactId} />
+      <BriefView brief={state.brief} onSource={setFactId} onOpenRecord={setDocId} />
       <RequestBox token={token} brief={state.brief} />
       <SourceDialog token={token} factId={factId} onClose={() => setFactId(null)} />
+      <RecordDialog token={token} docId={docId} onClose={() => setDocId(null)} />
     </main>
   );
 }

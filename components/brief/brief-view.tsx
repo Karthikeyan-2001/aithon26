@@ -77,7 +77,16 @@ const ALERT_LABEL: Record<Alert["kind"], string> = {
   unclear: "Unclear handwriting",
 };
 
-export function BriefView({ brief, onSource }: { brief: BriefContent; onSource?: (factId: number) => void }) {
+export function BriefView({
+  brief,
+  onSource,
+  onOpenRecord,
+}: {
+  brief: BriefContent;
+  onSource?: (factId: number) => void;
+  /** When set, each shared record in "Records available" opens the whole original. */
+  onOpenRecord?: (documentId: number) => void;
+}) {
   const { patient, stats } = brief;
   const sourceCount = (sources: SourceRef[]) => sources.length;
 
@@ -203,23 +212,43 @@ export function BriefView({ brief, onSource }: { brief: BriefContent; onSource?:
       )}
 
       <Section title="Records available">
-        <ul className="space-y-1">
-          {brief.coverage.map((c, i) => (
-            <li key={i} className="flex items-center justify-between gap-2">
-              <span>
-                {formatDate(c.date)} · {c.provider}
-              </span>
-              {c.upcoming ? (
-                <Badge variant="outline">this visit</Badge>
-              ) : c.records ? (
-                <Badge variant="secondary">
-                  {c.records} record{c.records > 1 ? "s" : ""}
-                </Badge>
-              ) : (
-                <Badge className="bg-slate-200 text-slate-800">no record</Badge>
-              )}
-            </li>
-          ))}
+        {onOpenRecord && <p className="text-xs text-muted-foreground print:hidden">Tap a record to see the original.</p>}
+        <ul className="space-y-1.5">
+          {brief.coverage.map((c, i) => {
+            const docs = c.documents ?? [];
+            const hidden = c.records - docs.length;
+            return (
+              <li key={i} className="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  {formatDate(c.date)} · {c.provider}
+                </span>
+                {c.upcoming ? (
+                  <Badge variant="outline">this visit</Badge>
+                ) : c.records === 0 ? (
+                  <Badge className="bg-slate-200 text-slate-800">no record</Badge>
+                ) : onOpenRecord && docs.length ? (
+                  <span className="flex flex-wrap justify-end gap-1">
+                    {docs.map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => onOpenRecord(d.id)}
+                        className="rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-[11px] text-sky-900 hover:bg-sky-100"
+                      >
+                        {d.docType ? DOC_TYPE_LABEL[d.docType] : "Record"} ›
+                      </button>
+                    ))}
+                    {hidden > 0 && <span className="text-[11px] text-muted-foreground">+{hidden} not shared</span>}
+                  </span>
+                ) : (
+                  <Badge variant="secondary">
+                    {c.records} record{c.records > 1 ? "s" : ""}
+                    {onOpenRecord && c.documents ? " · not shared" : ""}
+                  </Badge>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

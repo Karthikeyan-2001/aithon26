@@ -147,12 +147,18 @@ function VisitCard({ visit }: { visit: TimelineVisit }) {
             <>
               <div className="flex flex-wrap gap-1.5">
                 {visit.documents.map((d) => (
-                  <Badge key={d.id} variant={d.status === "failed" ? "destructive" : "secondary"}>
-                    {d.doc_type ? DOC_TYPE_LABEL[d.doc_type] : "Record"}
-                    {d.status === "reading" || d.status === "uploaded" ? " · reading…" : ""}
-                    {d.status === "failed" ? " · could not read" : ""}
-                    {d.cached ? " · cached" : ""}
-                  </Badge>
+                  <Link key={d.id} href={`/app/records/${d.id}`} aria-label="Open this record">
+                    <Badge
+                      variant={d.status === "failed" ? "destructive" : "secondary"}
+                      className="cursor-pointer hover:bg-secondary/70"
+                    >
+                      {d.doc_type ? DOC_TYPE_LABEL[d.doc_type] : "Record"}
+                      {d.status === "reading" || d.status === "uploaded" ? " · reading…" : ""}
+                      {d.status === "failed" ? " · could not read" : ""}
+                      {d.cached ? " · cached" : ""}
+                      {d.status === "ready" ? " ›" : ""}
+                    </Badge>
+                  </Link>
                 ))}
               </div>
               {!reading &&
