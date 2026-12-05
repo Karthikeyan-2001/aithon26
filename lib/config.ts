@@ -7,7 +7,6 @@ export const ALLOWED_UPLOAD_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
-  "image/heic",
   "application/pdf",
 ] as const;
 export const SIGNED_URL_SECONDS = 5 * 60;
