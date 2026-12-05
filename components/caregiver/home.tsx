@@ -67,9 +67,9 @@ export function CaregiverHome() {
               {formatDate(upcoming.date)} · {upcoming.provider?.name}
             </p>
             <p className="text-sm text-muted-foreground">{upcoming.note}</p>
-            <span className={cn(buttonVariants({ variant: "secondary" }), "pointer-events-none opacity-70")}>
-              Prepare handover (coming next)
-            </span>
+            <Link href="/app/handover" className={cn(buttonVariants({ size: "lg" }), "w-full")}>
+              Prepare handover for this visit
+            </Link>
           </CardContent>
         </Card>
       )}

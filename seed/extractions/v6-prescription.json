@@ -1,18 +1,18 @@
 {
   "file": "v6-prescription.jpg",
-  "sha256": "2a2220880ff0a2dfb307dd11f2a905ed2d3746b61434958efacd056e9661acee",
+  "sha256": "42b44681661473e19c176626124ba3e626a4c373e93c7b904bba85e683c238ba",
   "mime": "image/jpeg",
   "model": "claude-opus-5-5",
   "extraction": {
     "doc_type": "prescription",
-    "document_date": null,
+    "document_date": "2026-11-28",
     "provider_name": "Dr. Priya Family clinic",
-    "clinician_name": "Dr. Priya",
-    "legibility": "partial",
+    "clinician_name": null,
+    "legibility": "good",
     "pages": [
       {
         "page": 1,
-        "transcript": "PRESCRIPTION.\nDr. Priya Family clinic\nReg: NO. DEMO-0000.\nName: Rajan K. Age/sex-64/m.\nBP: 138/86 FBS: 169.\nRx.\nSNO | Medicine Name | Dosage | Frequency.\n1. | Tab. Amlodipine | 1-0-0 | after lunch.\n2. | Tab: Aspirin- | 0-1-0 |\n3. | Tab. Atorastatin | 0-0-1 |\n4. | Tab. metformin | 1-0-1 |\n5. | Tab: Glimepiride | 1-0[unclear] | before breakfast.\ncontinue - Physio - walking 20 Min\nReview after 2 months.\n[signature]"
+        "transcript": "PRESCRIPTION.\nDr. Priya Family clinic\nReg: NO. DEMO-0000.\nName: Raja N K. Age/sex-64/m.\nBP: 138/86 FBS: 169.\nDATE: 28/11/2026\nRx.\nS.NO | Medicine Name | Dosage | Frequency.\n1. | Tab. Amlodipine | 1-0-0 | after lunch\n2. | Tab: Aspirin. | 0-1-0 |\n3. | Tab. Atorastatin | 0-0-1 |\n4. | Tab. metformin | 1-0-1 |\n5. | Tab: Glimepiride | 1-01 | before breakfast.\ncontinue - Physio - walking 20 Min\nReview after 2 months.\n[signature]"
       }
     ],
     "facts": [
@@ -27,7 +27,7 @@
         "status": "mentioned",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
         "quote": "BP: 138/86",
         "legible": true
@@ -43,7 +43,7 @@
         "status": "mentioned",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
         "quote": "FBS: 169.",
         "legible": true
@@ -59,14 +59,14 @@
         "status": "continued",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
-        "quote": "Tab. Amlodipine | 1-0-0 | after lunch.",
+        "quote": "1. | Tab. Amlodipine | 1-0-0 | after lunch",
         "legible": true
       },
       {
         "category": "medication",
-        "name": "Tab: Aspirin",
+        "name": "Tab: Aspirin.",
         "normalized_name": "aspirin",
         "value": null,
         "unit": null,
@@ -75,9 +75,9 @@
         "status": "continued",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
-        "quote": "Tab: Aspirin- | 0-1-0",
+        "quote": "2. | Tab: Aspirin. | 0-1-0 |",
         "legible": true
       },
       {
@@ -91,9 +91,9 @@
         "status": "continued",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
-        "quote": "Tab. Atorastatin | 0-0-1",
+        "quote": "3. | Tab. Atorastatin | 0-0-1 |",
         "legible": true
       },
       {
@@ -107,9 +107,9 @@
         "status": "continued",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
-        "quote": "Tab. metformin | 1-0-1",
+        "quote": "4. | Tab. metformin | 1-0-1 |",
         "legible": true
       },
       {
@@ -119,19 +119,19 @@
         "value": null,
         "unit": null,
         "dose": null,
-        "frequency": null,
+        "frequency": "1-01 before breakfast.",
         "status": "continued",
         "reference_range": null,
         "lab_flag": null,
-        "date": null,
+        "date": "2026-11-28",
         "page": 1,
-        "quote": "Tab: Glimepiride | 1-0[unclear] | before breakfast.",
-        "legible": false
+        "quote": "5. | Tab: Glimepiride | 1-01 | before breakfast.",
+        "legible": true
       },
       {
         "category": "care_advice",
-        "name": "Physio - walking 20 Min",
-        "normalized_name": "walking exercise",
+        "name": "continue - Physio - walking 20 Min",
+        "normalized_name": "physiotherapy walking",
         "value": "20 Min",
         "unit": null,
         "dose": null,
@@ -148,7 +148,7 @@
         "category": "follow_up",
         "name": "Review after 2 months",
         "normalized_name": "review",
-        "value": "2 months",
+        "value": "after 2 months",
         "unit": null,
         "dose": null,
         "frequency": null,
