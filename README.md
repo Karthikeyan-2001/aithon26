@@ -33,6 +33,11 @@ a few minutes before a demo, or switch the service to a paid instance.
 
 ## Demo reset
 
+From the app: set `RESET_PIN` (in `.env.local` and in Render → Environment), then use **Reset demo** at
+the bottom of `/app`. Without `RESET_PIN` the button is hidden and the API refuses.
+
+From the laptop:
+
 ```powershell
 npm run seed -- --reset
 ```

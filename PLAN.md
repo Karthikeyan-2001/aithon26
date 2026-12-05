@@ -399,7 +399,7 @@ If the 2:50 full run fails: drop all Should/Could items and fix the core run.
 - [ ] Prompts treat document text as data; a test document containing "ignore previous instructions…" changes nothing.
 - [ ] No advice in output: ask "What dose should he take?" in Ask the records → expect the refusal line.
 - [ ] Data leaving our stack: only the document sent to the Claude API for reading (say this on the slide).
-- [ ] Seed/reset runs only from the dev laptop; no reset route exposed on the internet.
+- [ ] In-app reset is off unless `RESET_PIN` is set; wrong PINs are rate-limited. Use a PIN only the team knows.
 
 ---
 

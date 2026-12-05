@@ -27,3 +27,5 @@ services:
         sync: false
       - key: APP_BASE_URL # https://<service-name>.onrender.com, or your custom domain
         sync: false
+      - key: RESET_PIN # enables "Reset demo" on /app; leave empty to keep it off
+        sync: false
