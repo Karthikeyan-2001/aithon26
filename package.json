@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "try-extract": "tsx --env-file=.env.local scripts/try-extract.ts",
-    "make-pdfs": "node scripts/make-synthetic-pdfs.mjs"
+    "make-pdfs": "node scripts/make-synthetic-pdfs.mjs",
+    "seed": "tsx --env-file=.env.local scripts/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
