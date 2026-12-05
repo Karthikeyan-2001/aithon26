@@ -260,7 +260,7 @@ function MedItem({ med, onSource }: { med: MedRow; onSource: OnSource }) {
         <SourceChip source={l.source} onSource={onSource} />
       </div>
       {med.history.length > 1 && (
-        <button type="button" className="mt-1 text-xs text-primary underline-offset-2 hover:underline" onClick={() => setOpen(!open)}>
+        <button type="button" className="mt-1 text-xs text-primary underline-offset-2 hover:underline print:hidden" onClick={() => setOpen(!open)}>
           {open ? "Hide" : "Show"} history ({med.history.length} records)
         </button>
       )}

@@ -13,6 +13,12 @@ type State = { status: "loading" } | { status: "error"; message: string } | { st
 
 export function CaregiverHome() {
   const [state, setState] = useState<State>({ status: "loading" });
+  const [dismissed, setDismissed] = useState<Set<number>>(new Set());
+
+  async function markSeen(id: number) {
+    setDismissed((d) => new Set(d).add(id));
+    await fetch(`/api/requests/${id}`, { method: "PATCH" });
+  }
 
   useEffect(() => {
     let alive = true;
@@ -38,6 +44,7 @@ export function CaregiverHome() {
   if (state.status === "error") return <p className="p-6 text-sm text-destructive">{state.message}</p>;
 
   const { patient, visits, gaps } = state.data;
+  const requests = state.data.requests.filter((r) => !dismissed.has(r.id));
   const upcoming = visits.find((v) => v.upcoming);
   const past = visits.filter((v) => !v.upcoming).reverse();
   const recordCount = visits.reduce((n, v) => n + v.documents.length, 0);
@@ -70,6 +77,30 @@ export function CaregiverHome() {
             <Link href="/app/handover" className={cn(buttonVariants({ size: "lg" }), "w-full")}>
               Prepare handover for this visit
             </Link>
+          </CardContent>
+        </Card>
+      )}
+
+      {requests.length > 0 && (
+        <Card className="ring-2 ring-sky-300">
+          <CardContent className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wide text-sky-800">The doctor asked</p>
+            {requests.map((r) => (
+              <div key={r.id} className="space-y-1.5 border-t pt-2 first:border-t-0 first:pt-0">
+                <p className="text-sm">“{r.text}”</p>
+                <p className="text-xs text-muted-foreground">
+                  {new Date(r.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
+                </p>
+                <div className="flex gap-1.5">
+                  <Link href="/app/upload" className={buttonVariants({ size: "sm" })}>
+                    Add the record
+                  </Link>
+                  <button type="button" className={buttonVariants({ size: "sm", variant: "outline" })} onClick={() => markSeen(r.id)}>
+                    Done
+                  </button>
+                </div>
+              </div>
+            ))}
           </CardContent>
         </Card>
       )}

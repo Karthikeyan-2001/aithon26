@@ -128,3 +128,13 @@
     @apply font-sans;
   }
 }
+/* Printable handover: compact, no interactive chrome. */
+@media print {
+  @page { margin: 12mm; }
+  html { font-size: 10px; }
+  /* Cards use overflow:hidden + flex, which Chrome will not split across pages. */
+  [data-slot="card"]:not(.print\:hidden) { box-shadow: none; overflow: visible !important; display: block !important; }
+  [data-slot="card-content"] > * + *, [data-slot="card-header"] { margin-top: 0.4rem; }
+  li, [data-slot="card-header"] { break-inside: avoid; break-after: avoid; }
+  nextjs-portal { display: none; }
+}

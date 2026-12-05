@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { BriefView } from "@/components/brief/brief-view";
+import { PrintHeader } from "@/components/brief/print-header";
 import { SourceDialog } from "@/components/brief/source-dialog";
+import { Button } from "@/components/ui/button";
 import type { BriefContent } from "@/lib/brief";
 import { formatDate } from "@/lib/labels";
+import { RequestBox } from "./request-box";
 
 type State =
   | { status: "loading" }
@@ -39,13 +42,20 @@ export function ClinicianView({ token }: { token: string }) {
 
   const expires = new Date(state.expiresAt);
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-3 py-4">
-      <p className="mb-3 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-        Shared by the caregiver with consent · read-only · this link expires {formatDate(state.expiresAt)}{" "}
-        {expires.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} · your views are logged for the
-        caregiver
-      </p>
+    <main className="mx-auto w-full max-w-2xl flex-1 px-3 py-4 print:max-w-none print:p-0">
+      <div className="mb-3 flex items-start gap-2 print:hidden">
+        <p className="flex-1 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
+          Shared by the caregiver with consent · read-only · this link expires {formatDate(state.expiresAt)}{" "}
+          {expires.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} · your views are logged for the
+          caregiver
+        </p>
+        <Button variant="outline" size="sm" onClick={() => window.print()}>
+          Print
+        </Button>
+      </div>
+      <PrintHeader url={typeof window === "undefined" ? "" : window.location.href} expiresAt={state.expiresAt} />
       <BriefView brief={state.brief} onSource={setFactId} />
+      <RequestBox token={token} brief={state.brief} />
       <SourceDialog token={token} factId={factId} onClose={() => setFactId(null)} />
     </main>
   );

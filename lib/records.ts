@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Extraction } from "./ai/schemas";
 import { verifyFacts, verificationStats } from "./verify";
-import type { DocumentRow, Fact, Patient, Provider, Visit } from "./types";
+import type { ClinicianRequest, DocumentRow, Fact, Patient, Provider, Visit } from "./types";
 import { COMPLETENESS_CATEGORIES } from "./types";
 
 // Data access shared by API routes (via db()) and scripts (via createAdminClient()).
@@ -172,6 +172,7 @@ export interface Timeline {
   patient: Patient;
   visits: TimelineVisit[];
   gaps: number[]; // visit ids (past visits) with no record
+  requests: ClinicianRequest[]; // doctor requests not yet marked seen, newest first
 }
 
 export async function getTimeline(sb: SupabaseClient, patientId: number): Promise<Omit<Timeline, "patient">> {
@@ -206,5 +207,20 @@ export async function getTimeline(sb: SupabaseClient, patientId: number): Promis
   });
 
   const gaps = result.filter((v) => !v.upcoming && v.documents.length === 0).map((v) => v.id);
-  return { visits: result, gaps };
+  return { visits: result, gaps, requests: await getOpenRequests(sb, patientId) };
+}
+
+/** Doctor requests (from any of this patient's shares) the caregiver has not marked as seen. */
+export async function getOpenRequests(sb: SupabaseClient, patientId: number): Promise<ClinicianRequest[]> {
+  const { data: briefs } = await sb.from("brief").select("id").eq("patient_id", patientId);
+  if (!briefs?.length) return [];
+  const { data: shares } = await sb.from("share").select("id").in("brief_id", briefs.map((b) => b.id));
+  if (!shares?.length) return [];
+  const { data } = await sb
+    .from("clinician_request")
+    .select("*")
+    .in("share_id", shares.map((s) => s.id))
+    .is("seen_at", null)
+    .order("created_at", { ascending: false });
+  return (data ?? []) as ClinicianRequest[];
 }

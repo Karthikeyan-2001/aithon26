@@ -4,9 +4,10 @@ import Link from "next/link";
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { BriefView } from "@/components/brief/brief-view";
+import { PrintHeader } from "@/components/brief/print-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { BriefContent } from "@/lib/brief";
+import { scopeBrief, type BriefContent } from "@/lib/brief";
 import type { AccessLogEntry, ClinicianRequest, Share, ShareScope } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -99,7 +100,8 @@ export function Handover() {
   }, [share]);
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 py-5">
+    <>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 py-5 print:hidden">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">Prepare handover</h1>
         <Link href="/app" className={buttonVariants({ variant: "ghost", size: "sm" })}>
@@ -190,7 +192,7 @@ export function Handover() {
                         Ask the doctor to scan this, or send the link. Expires{" "}
                         {new Date(share.share.expires_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}.
                       </p>
-                      <div className="flex w-full gap-1.5">
+                      <div className="grid w-full grid-cols-2 gap-1.5">
                         <Button
                           variant="outline"
                           className="flex-1"
@@ -201,6 +203,9 @@ export function Handover() {
                         <a href={share.url} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline" }), "flex-1")}>
                           Open as doctor
                         </a>
+                        <Button variant="outline" className="flex-1" onClick={() => window.print()}>
+                          Print
+                        </Button>
                         <Button variant="destructive" className="flex-1" onClick={revoke}>
                           Withdraw
                         </Button>
@@ -208,6 +213,17 @@ export function Handover() {
                     </div>
                   )}
                   <div>
+                    {log && log.requests.length > 0 && (
+                      <div className="mb-2 space-y-1 rounded-md bg-sky-50 p-2">
+                        <p className="text-xs font-semibold text-sky-900">The doctor asked</p>
+                        {log.requests.map((r) => (
+                          <p key={r.id} className="text-xs text-sky-950">
+                            “{r.text}” ·{" "}
+                            {new Date(r.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
+                          </p>
+                        ))}
+                      </div>
+                    )}
                     <p className="font-medium">Who has looked</p>
                     {!log || log.events.length === 0 ? (
                       <p className="text-muted-foreground">Not opened yet.</p>
@@ -233,5 +249,12 @@ export function Handover() {
         </>
       )}
     </main>
+    {brief.status === "ready" && share && !log?.revoked && (
+      <div className="hidden print:block">
+        <PrintHeader url={share.url} expiresAt={share.share.expires_at} />
+        <BriefView brief={scopeBrief(brief.content, share.share.scopes)} />
+      </div>
+    )}
+    </>
   );
 }

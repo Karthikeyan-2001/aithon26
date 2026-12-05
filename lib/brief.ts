@@ -86,11 +86,16 @@ export interface BriefContent {
 
 type FactRow = Fact & { document: Pick<DocumentRow, "id" | "doc_type" | "doc_date" | "provider_text" | "visit_id"> };
 
+// Keys are compared after lowercasing and turning hyphens/underscores into spaces.
 const LAB_SYNONYMS: Record<string, string> = {
   fbs: "fasting blood sugar",
   "fasting blood glucose": "fasting blood sugar",
-  ppbs: "post-prandial blood sugar",
-  "post prandial blood sugar": "post-prandial blood sugar",
+  ppbs: "post prandial blood sugar",
+  "postprandial blood sugar": "post prandial blood sugar",
+  "pp blood sugar": "post prandial blood sugar",
+  "post prandial blood glucose": "post prandial blood sugar",
+  "fasting blood sugar (fbs)": "fasting blood sugar",
+  "fasting plasma glucose": "fasting blood sugar",
   "blood pressure": "bp",
   "hba1c %": "hba1c",
 };
@@ -99,11 +104,16 @@ const MEASUREMENT_LABEL: Record<string, string> = {
   bp: "Blood pressure",
   hba1c: "HbA1c",
   "fasting blood sugar": "Fasting blood sugar",
-  "post-prandial blood sugar": "Post-prandial blood sugar",
+  "post prandial blood sugar": "Post-prandial blood sugar",
 };
 
 function keyOf(f: Pick<Fact, "normalized_name" | "name">): string {
-  const k = (f.normalized_name || f.name).toLowerCase().replace(/^(tab|cap|inj|syp)[.:]?\s*/i, "").trim();
+  const k = (f.normalized_name || f.name)
+    .toLowerCase()
+    .replace(/^(tab|cap|inj|syp)[.:]?\s*/i, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   return LAB_SYNONYMS[k] ?? k;
 }
 
