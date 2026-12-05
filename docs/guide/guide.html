@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CareHandover – Quick guide</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: #18181b; font-size: 10pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 26pt; margin: 0; letter-spacing: -0.5px; }
+  h2 { font-size: 15pt; margin: 0 0 1mm; }
+  h3 { font-size: 11pt; margin: 0; }
+  p { margin: 0 0 2mm; }
+  .muted { color: #71717a; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Cover */
+  .eyebrow { font-size: 9pt; text-transform: uppercase; letter-spacing: 1.5px; color: #0f766e; font-weight: 600; }
+  .lead { font-size: 13pt; margin: 3mm 0 6mm; color: #3f3f46; max-width: 150mm; }
+  .note { background: #fef9c3; color: #713f12; border-radius: 3mm; padding: 2.5mm 4mm; font-size: 9pt; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 6mm 0; }
+  .card { border: 0.3mm solid #e4e4e7; border-radius: 3mm; padding: 4mm 5mm; }
+  .card h3 { margin-bottom: 1.5mm; }
+  .card ul { margin: 0; padding-left: 4.5mm; }
+  .card li { margin: 0.6mm 0; }
+  .tag { display: inline-block; font-size: 8pt; border-radius: 10mm; padding: 0.3mm 2.5mm; background: #f4f4f5; color: #52525b; margin-left: 2mm; vertical-align: middle; font-weight: 500; }
+
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2mm; margin: 3mm 0 7mm; }
+  .flow div { border-radius: 2.5mm; padding: 3mm 2.5mm; font-size: 8.5pt; line-height: 1.3; min-height: 24mm; }
+  .flow b { display: block; font-size: 15pt; line-height: 1; margin-bottom: 1.5mm; }
+  .flow .c { background: #ecfdf5; color: #065f46; }
+  .flow .d { background: #eff6ff; color: #1e3a8a; }
+  .legend { font-size: 8.5pt; }
+  .legend span { display: inline-block; width: 3mm; height: 3mm; border-radius: 0.8mm; vertical-align: -0.3mm; margin: 0 1mm 0 3mm; }
+
+  .where { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .where .card { padding: 3mm 5mm; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f4f5; padding: 0.2mm 1.2mm; border-radius: 1mm; }
+
+  /* Section header */
+  .part { display: flex; align-items: baseline; gap: 3mm; border-bottom: 0.4mm solid #18181b; padding-bottom: 1.5mm; margin-bottom: 4mm; }
+  .part .who-tag { font-size: 9pt; color: #71717a; }
+
+  /* Steps */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-bottom: 5mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 5mm; }
+  .step { break-inside: avoid; }
+  .step h3 { display: flex; align-items: center; gap: 2mm; margin-bottom: 1mm; }
+  .num { flex: none; width: 6mm; height: 6mm; border-radius: 50%; background: #18181b; color: #fff; font-size: 8.5pt; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
+  .doc .num { background: #1d4ed8; }
+  .step ul { margin: 0 0 2mm; padding-left: 4mm; font-size: 9pt; }
+  .step li { margin: 0.4mm 0; }
+  .shot { border: 0.3mm solid #d4d4d8; border-radius: 2.5mm; overflow: hidden; background: #fff; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone { height: 80mm; }
+  .wide { display: grid; grid-template-columns: 52mm 1fr; gap: 5mm; align-items: start; margin-bottom: 5mm; break-inside: avoid; }
+  .wide ul { font-size: 9pt; }
+
+  .good { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .good .card ul { font-size: 9pt; }
+  .foot { margin-top: 5mm; font-size: 8pt; color: #a1a1aa; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: overview ============ -->
+<section class="page">
+  <div class="eyebrow">AITHON '26 · Quick guide</div>
+  <h1>CareHandover</h1>
+  <p class="lead">A family caregiver turns a bag of medical papers from different hospitals into a one-page,
+    sourced history that the next doctor can read in a minute and trust.</p>
+
+  <p class="note">This guide uses <b>synthetic demo data</b>: Rajan K., 64, a stroke survivor seen at 3 providers, and his
+    daughter Meena who coordinates his care. He is about to see a new neurologist for the first time.</p>
+
+  <div class="who">
+    <div class="card">
+      <h3>The caregiver <span class="tag">phone · /app</span></h3>
+      <ul>
+        <li>Photographs papers or uploads PDFs</li>
+        <li>Checks what the app read</li>
+        <li>Prepares the handover and decides what to share</li>
+        <li>Sees who looked, and can withdraw access</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The doctor <span class="tag">any phone or computer · no login</span></h3>
+      <ul>
+        <li>Scans the caregiver's QR code</li>
+        <li>Reads one page: medicines, conditions, trends, alerts</li>
+        <li>Taps any line to see the original paper</li>
+        <li>Asks the caregiver for anything missing</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The flow</h2>
+  <div class="legend muted">Who does it: <span style="background:#ecfdf5;border:0.3mm solid #065f46"></span>caregiver
+    <span style="background:#eff6ff;border:0.3mm solid #1e3a8a"></span>doctor</div>
+  <div class="flow">
+    <div class="c"><b>1</b>Add records: photo or PDF</div>
+    <div class="c"><b>2</b>Check what was read</div>
+    <div class="c"><b>3</b>Prepare handover &amp; share QR</div>
+    <div class="d"><b>4</b>Read the one-page handover</div>
+    <div class="d"><b>5</b>Check originals, ask for what's missing</div>
+    <div class="c"><b>6</b>See activity, withdraw when done</div>
+  </div>
+
+  <h2>Where to open it</h2>
+  <div class="where">
+    <div class="card"><b>Caregiver</b><br><code>&lt;site address&gt;/app</code><br><span class="muted">Signed in as the demo account “Meena”.</span></div>
+    <div class="card"><b>Doctor</b><br>The QR code or link the caregiver shares<br><span class="muted">Works only until it expires or is withdrawn.</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: caregiver ============ -->
+<section class="page">
+  <div class="part"><h2>Part 1 · The caregiver prepares</h2><span class="who-tag">on her phone</span></div>
+
+  <div class="grid3">
+    <div class="step">
+      <h3><span class="num">1</span>See every visit</h3>
+      <ul><li>All visits, newest first; the next visit is at the top.</li><li>Amber cards have no record yet.</li></ul>
+      <div class="shot phone"><img src="img/01-home.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">2</span>Add a record</h3>
+      <ul><li>Tap <b>+ Add record</b>.</li><li>Take a photo of the paper, or choose a PDF the hospital sent.</li></ul>
+      <div class="shot phone"><img src="img/02-add-record.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">3</span>Check what was read</h3>
+      <ul><li>AI reads the page in 20–40 s. Each item shows the exact words it came from.</li><li>Tap ✗ on a mistake: it never reaches the doctor.</li></ul>
+      <div class="shot phone"><img src="img/04-what-was-read.png" alt=""></div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="step">
+      <h3><span class="num">4</span>Filed automatically</h3>
+      <ul><li>Placed under the right visit using the date and clinic on the paper.</li><li>Ticks show what the record covers.</li></ul>
+      <div class="shot phone"><img src="img/05-filed-under-visit.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">5</span>Choose what to share</h3>
+      <ul><li>Tap <b>Prepare handover for this visit</b>.</li><li>Pick what the doctor may see and how long the link lasts.</li></ul>
+      <div class="shot phone"><img src="img/06-choose-what-to-share.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">6</span>Show the QR code</h3>
+      <ul><li>The doctor scans it, or you send the link.</li><li>Copy link · Print · Withdraw at any time.</li></ul>
+      <div class="shot phone"><img src="img/07-qr-code.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 3: doctor (1) ============ -->
+<section class="page doc">
+  <div class="part"><h2>Part 2 · The doctor reads</h2><span class="who-tag">any phone or computer, no login</span></div>
+
+  <div class="step" style="margin-bottom:5mm">
+    <h3><span class="num">7</span>One-page handover</h3>
+    <ul><li>Who the patient is, why they are here, and how many records this was built from.</li>
+        <li>A short overview written by AI from the records: every sentence is sourced, and it gives no medical advice.</li></ul>
+    <div class="shot" style="height:96mm"><img src="img/08-doctor-handover-c.png" alt=""></div>
+  </div>
+
+  <div class="step">
+    <h3><span class="num">8</span>What needs attention</h3>
+    <ul><li>Allergies, <b>records that disagree</b> (here: a medicine stopped at the hospital but listed again by the clinic), missing records and unclear handwriting.</li>
+        <li>Medicines as last written, with the full history one tap away.</li></ul>
+    <div class="shot" style="height:96mm"><img src="img/09-alerts-and-medicines-c.png" alt=""></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 4: doctor (2) ============ -->
+<section class="page doc">
+  <div class="part"><h2>Part 2 · The doctor reads <span class="muted" style="font-weight:400">(continued)</span></h2></div>
+
+  <div class="step" style="margin-bottom:5mm">
+    <h3><span class="num">9</span>Check the original</h3>
+    <ul><li>Tap any green source chip to see the photo or PDF, with the exact words that were matched.</li></ul>
+    <div class="shot" style="height:104mm"><img src="img/11-check-the-original-c.png" alt=""></div>
+  </div>
+
+  <div class="grid2">
+    <div class="step">
+      <h3><span class="num">10</span>Trends over time</h3>
+      <ul><li>Lab values and blood pressure from every lab in one line, with each lab's own H/L flags.</li></ul>
+      <div class="shot" style="height:62mm"><img src="img/10-trends-c.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">11</span>Ask for something missing</h3>
+      <ul><li>One-tap suggestions for missing visits, or type a request. It goes straight to the caregiver.</li></ul>
+      <div class="shot" style="height:62mm"><img src="img/12-ask-for-missing-c.png" alt="" style="object-position: bottom"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5: back to caregiver + good to know ============ -->
+<section class="page">
+  <div class="part"><h2>Part 3 · Back to the caregiver</h2><span class="who-tag">she stays in control</span></div>
+
+  <div class="grid3">
+    <div class="step">
+      <h3><span class="num">12</span>See who looked</h3>
+      <ul><li>A live log of every view, every original checked and every request.</li></ul>
+      <div class="shot phone" style="height:80mm"><img src="img/13-who-looked.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">13</span>Requests on home</h3>
+      <ul><li>The doctor's request waits on the home screen: add the record, or mark it done.</li></ul>
+      <div class="shot phone" style="height:80mm"><img src="img/15-request-on-home.png" alt=""></div>
+    </div>
+    <div class="step">
+      <h3><span class="num">14</span>Withdraw access</h3>
+      <ul><li>Tap <b>Withdraw</b>: the doctor's link stops working at once.</li></ul>
+      <div class="shot" style="height:24mm"><img src="img/14-link-withdrawn-c.png" alt=""></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2mm">Good to know</h2>
+  <div class="good">
+    <div class="card"><h3>Privacy &amp; consent</h3>
+      <ul><li>Nothing is shared until the caregiver creates a link.</li>
+          <li>She chooses what is shared; links expire and can be withdrawn.</li>
+          <li>Every view is logged; original files are never public.</li></ul></div>
+    <div class="card"><h3>What the AI does, and doesn't do</h3>
+      <ul><li>Reads and quotes the records; every fact links to its source.</li>
+          <li>Unclear handwriting is marked, never guessed.</li>
+          <li>No diagnosis, no treatment advice, no risk scores.</li></ul></div>
+    <div class="card"><h3>Real vs simulated in the demo</h3>
+      <ul><li><b>Real:</b> reading photos and PDFs, the handover, sharing, logs, requests, print.</li>
+          <li><b>Simulated:</b> all patient data; the caregiver sign-in (one demo account); no hospital or ABHA connection.</li></ul></div>
+    <div class="card"><h3>For the team</h3>
+      <ul><li>Reset the demo: <code>npm run seed -- --reset</code></li>
+          <li>Wake the server before presenting: open <code>/api/health</code></li>
+          <li>Upload Visit 6 live from the camera on stage.</li></ul></div>
+  </div>
+
+  <p class="foot">CareHandover · AITHON '26 · Patient-held records, ready for the next doctor</p>
+</section>
+
+</body>
+</html>
